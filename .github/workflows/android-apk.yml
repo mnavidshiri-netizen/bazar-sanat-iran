@@ -25,12 +25,10 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Configure Android SDK
-        run: |
-          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          yes | sdkmanager --licenses
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK
+      - name: Install Android packages
         run: |
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
@@ -42,4 +40,3 @@ jobs:
         with:
           name: bazar-sanat-iran-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-

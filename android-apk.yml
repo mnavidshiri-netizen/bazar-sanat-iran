@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -24,12 +25,14 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Install Android SDK packages
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Build debug APK
+      - name: Install Android packages
+        run: |
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build APK
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Upload APK
@@ -37,4 +40,3 @@ jobs:
         with:
           name: bazar-sanat-iran-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
